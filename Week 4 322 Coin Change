@@ -1,0 +1,22 @@
+class Solution {
+    public int coinChange(int[] coins, int amount) {
+        if (amount == 0) {
+            return 0;
+        }
+
+        int maxVal = amount + 1;
+        int[] dp = new int[amount + 1];
+        java.util.Arrays.fill(dp, maxVal);
+        dp[0] = 0;
+
+        for (int curr = 1; curr <= amount; curr++) {
+            for (int coin : coins) {
+                if (coin <= curr && dp[curr - coin] != maxVal) {
+                    dp[curr] = Math.min(dp[curr], dp[curr - coin] + 1);
+                }
+            }
+        }
+
+        return dp[amount] == maxVal ? -1 : dp[amount];
+    }
+}
