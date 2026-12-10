@@ -1,0 +1,39 @@
+class Solution {
+    public List<List<String>> partition(String s) {
+        int n = s.length();
+        boolean[][] isPalindrome = new boolean[n][n];
+
+        // Precompute isPalindrome[i][j] for all substrings s[i..j]
+        for (int i = n - 1; i >= 0; i--) {
+            for (int j = i; j < n; j++) {
+                if (s.charAt(i) == s.charAt(j) && (j - i <= 2 || isPalindrome[i + 1][j - 1])) {
+                    isPalindrome[i][j] = true;
+                }
+            }
+        }
+
+        java.util.List<java.util.List<String>> result = new java.util.ArrayList<>();
+        backtrack(s, 0, isPalindrome, new java.util.ArrayList<>(), result);
+        return result;
+    }
+
+    private void backtrack(
+            String s,
+            int start,
+            boolean[][] isPalindrome,
+            java.util.List<String> current,
+            java.util.List<java.util.List<String>> result) {
+        if (start == s.length()) {
+            result.add(new java.util.ArrayList<>(current));
+            return;
+        }
+
+        for (int end = start; end < s.length(); end++) {
+            if (isPalindrome[start][end]) {
+                current.add(s.substring(start, end + 1));
+                backtrack(s, end + 1, isPalindrome, current, result);
+                current.remove(current.size() - 1);
+            }
+        }
+    }
+}
