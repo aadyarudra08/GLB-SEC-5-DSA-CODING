@@ -1,0 +1,31 @@
+import java.util.Arrays;
+
+class Solution {
+    public boolean predictTheWinner(int[] nums) {
+        int n = nums.length;
+        int[][] memo = new int[n][n];
+        for (int[] row : memo) {
+            Arrays.fill(row, Integer.MIN_VALUE);
+        }
+        return maxScoreDiff(nums, 0, n - 1, memo) >= 0;
+    }
+
+    // Returns (current player's score - opponent's score) on nums[left..right]
+    private int maxScoreDiff(int[] nums, int left, int right, int[][] memo) {
+        if (left == right) {
+            return nums[left];
+        }
+        if (memo[left][right] != Integer.MIN_VALUE) {
+            return memo[left][right];
+        }
+
+        // If current player picks nums[left], the opponent plays optimally on [left+1..right]
+        int pickLeft = nums[left] - maxScoreDiff(nums, left + 1, right, memo);
+
+        // If current player picks nums[right], the opponent plays optimally on [left..right-1]
+        int pickRight = nums[right] - maxScoreDiff(nums, left, right - 1, memo);
+
+        memo[left][right] = Math.max(pickLeft, pickRight);
+        return memo[left][right];
+    }
+}
