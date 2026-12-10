@@ -1,0 +1,44 @@
+class Solution {
+    private int index = 0;
+
+    public boolean parseBoolExpr(String expression) {
+        char ch = expression.charAt(index++);
+
+        if (ch == 't') {
+            return true;
+        }
+        if (ch == 'f') {
+            return false;
+        }
+
+        // Skip opening '('
+        index++;
+
+        if (ch == '!') {
+            boolean result = !parseBoolExpr(expression);
+            // Skip closing ')'
+            index++;
+            return result;
+        }
+
+        boolean isAnd = (ch == '&');
+        boolean result = isAnd;
+
+        while (true) {
+            boolean subVal = parseBoolExpr(expression);
+            if (isAnd) {
+                result &= subVal;
+            } else {
+                result |= subVal;
+            }
+
+            char delim = expression.charAt(index++);
+            if (delim == ')') {
+                break;
+            }
+            // delim is ',' so continue parsing next sub-expression
+        }
+
+        return result;
+    }
+}
